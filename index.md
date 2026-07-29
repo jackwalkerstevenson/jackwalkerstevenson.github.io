@@ -23,7 +23,7 @@ Think I should be different? Think this website should be different? I want to k
   }
 </style>
 
-<form id="my-form" action="https://formspree.io/f/xovazawa" method="POST">
+<form id="my-form" class="contact-form" action="https://formspree.io/f/xovazawa" method="POST">
   <label for="name">Name (optional):</label>
   <input type="text" id="name" name="name">
   <br>
