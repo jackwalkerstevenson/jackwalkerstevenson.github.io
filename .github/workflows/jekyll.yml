@@ -1,0 +1,58 @@
+# Builds the site with the Jekyll version pinned in Gemfile.lock and publishes it
+# to GitHub Pages. This replaces Pages' built-in "classic" build, which used its own
+# Jekyll 3.x and only allowed an approved list of plugins.
+name: Deploy Jekyll site to Pages
+
+on:
+  push:
+    branches: [main]
+  # Lets you re-run a deploy by hand from the Actions tab without pushing a commit.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write # deploy-pages authenticates to Pages via OIDC, which needs this
+
+# Queue deploys instead of running them concurrently. cancel-in-progress: false
+# because cancelling a half-finished deploy could leave the site in a bad state.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          # Reads .ruby-version, so CI and local development can never drift apart.
+          ruby-version-file: .ruby-version
+          # Runs bundle install and caches the gems between runs.
+          bundler-cache: true
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      # JEKYLL_ENV=production is what switches Jekyll out of development mode;
+      # _includes/head.html gates the analytics include on it.
+      - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+
+      # Uploads ./_site by default.
+      - uses: actions/upload-pages-artifact@v3
+
+  # Deploying in a separate job is the pattern GitHub recommends: the build job
+  # needs no write access to Pages, and only this job holds the deploy permissions.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

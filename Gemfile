@@ -1,33 +1,23 @@
 source "https://rubygems.org"
-# Hello! This is where you manage which Jekyll version is used to run.
-# When you want to use a different version, change it below, save the
-# file and run `bundle install`. Run Jekyll with `bundle exec`, like so:
+
+# This site is built with Jekyll directly rather than the `github-pages` meta-gem.
+# The versions pinned here are the versions that actually build the site, both
+# locally and in CI (see .github/workflows/jekyll.yml) — GitHub Pages' classic
+# builder, which ignored this file and used its own Jekyll 3.x, is no longer used.
 #
+# Run Jekyll through Bundler so these pins are respected:
 #     bundle exec jekyll serve
-#
-# This will help ensure the proper Jekyll version is running.
-# Happy Jekylling!
-#gem "jekyll", "~> 4.3.2"
-# This is the default theme for new Jekyll sites. You may change this to anything you like.
+gem "jekyll", "~> 4.4"
 gem "minima", "~> 2.5"
-# If you want to use GitHub Pages, remove the "gem "jekyll"" above and
-# uncomment the line below. To upgrade, run `bundle update github-pages`.
-gem "github-pages", "~> 228", group: :jekyll_plugins
-# If you have any plugins, put them here!
+
+# webrick was removed from Ruby's standard library in 3.0, but `jekyll serve`
+# still needs it for the local preview server. Harmless in CI, required locally.
+gem "webrick", "~> 1.9"
+
 group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.12"
+  # Provides the {% seo %} tag used in _includes/head.html. Previously this came
+  # along for free inside the github-pages gem; now it must be declared here AND
+  # listed under `plugins:` in _config.yml, or the build fails on an unknown tag.
+  gem "jekyll-seo-tag", "~> 2.8"
 end
-
-# Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
-# and associated library.
-platforms :mingw, :x64_mingw, :mswin, :jruby do
-  gem "tzinfo", ">= 1", "< 3"
-  gem "tzinfo-data"
-end
-
-# Performance-booster for watching directories on Windows
-gem "wdm", "~> 0.1.1", :platforms => [:mingw, :x64_mingw, :mswin]
-
-# Lock `http_parser.rb` gem to `v0.6.x` on JRuby builds since newer versions of the gem
-# do not have a Java counterpart.
-gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]

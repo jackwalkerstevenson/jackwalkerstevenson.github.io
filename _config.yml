@@ -23,7 +23,10 @@ email: jws.github.io@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   This is the personal website of Jack Stevenson.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+# Required by jekyll-seo-tag to build absolute canonical/og:url values. While this
+# was empty, the live site emitted <link rel="canonical" href="/"> — a useless
+# canonical URL for search engines and link previews.
+url: "https://jackwalkerstevenson.github.io"
 github_username: jackwalkerstevenson
 linkedin_username: jack-stevenson-178178ba
 twitter_username: jackwstevenson
@@ -37,23 +40,23 @@ header_pages:
 theme: minima
 plugins:
   - jekyll-feed
+  # Powers the {% seo %} tag in _includes/head.html. It used to be supplied
+  # implicitly by the github-pages gem; now it is declared explicitly here and
+  # in the Gemfile.
+  - jekyll-seo-tag
 
-# Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
+# minima 2.5 predates dart-sass, which Jekyll 4 uses, so the theme's stylesheets
+# trigger deprecation warnings (@import, `/` for division) that aren't ours to fix.
+# quiet_deps silences warnings from dependencies while still showing our own.
+sass:
+  quiet_deps: true
+
+# Exclude from processing. Jekyll already excludes Gemfile, Gemfile.lock, vendor/,
+# node_modules/ and the cache directories by default, so only additions go here.
 #
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+# CLAUDE.md has no YAML front matter, and Jekyll copies unrecognized root-level
+# files straight into the output — without this it would be published at
+# /CLAUDE.md. (Under the old github-pages build the jekyll-optional-front-matter
+# plugin would have rendered it as a page instead. Either way: not wanted.)
+exclude:
+  - CLAUDE.md
