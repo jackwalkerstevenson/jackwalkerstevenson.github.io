@@ -1,6 +1,16 @@
 ---
 layout: home
 ---
+
+<!-- Raw HTML is fine inside Markdown as long as it's separated by blank lines.
+     width/height are the image's true pixel dimensions: the browser uses their
+     ratio to reserve space before the file loads, which stops the text below
+     from jumping once it arrives. CSS still controls the displayed size. -->
+<img src="{{ '/assets/images/tree_snow_square_crop.jpg' | relative_url }}"
+     alt="A tree in the snow with a person"
+     width="1370" height="1370"
+     class="feature-image">
+
 Hi, I'm Jack Stevenson. As of 2025, I'm a scientist on the loose. Until 2025, I was a graduate student and then a postdoc in the [Shokat lab](https://shokatlab.ucsf.edu) at UCSF, where I worked mostly on developing small molecule cancer drugs. I like usable science: thorough protocols, clear writing, and reproducible data analysis.
 
 This website is intended for sharing resources I find useful. Check out some of my favorite tools on my [Resources page]({{ site.url }}/resources).

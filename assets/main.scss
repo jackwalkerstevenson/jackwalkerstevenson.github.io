@@ -9,6 +9,20 @@
 
 // Your custom CSS goes here
 
+// A large square image that sits on its own line, headshot-style.
+//
+.feature-image {
+  display: block;   // its own line, rather than sitting inline with text
+  width: clamp(200px, 60vw, 400px);
+  height: auto;     // overrides the height attribute so it stays square
+  // `auto` on the left/right margins splits the leftover horizontal space evenly
+  // between the two sides, which is what centers the image. This only works
+  // because the element is display:block with a constrained width — an inline
+  // image would ignore it.
+  margin: 30px auto;
+  border-radius: 8px;
+}
+
 // Styles for the suggestion form on the home page. Everything is nested inside
 // .contact-form so these rules only apply to elements inside that form — bare
 // `button`/`input`/`textarea` selectors would style the whole site, including
