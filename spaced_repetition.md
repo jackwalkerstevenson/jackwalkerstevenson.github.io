@@ -4,11 +4,13 @@ title: Spaced Repetition
 permalink: /spaced_repetition/
 ---
 ### Overview
-Memorization is a big part of my life. Every day, I review flashcards in an app called [Anki](https://apps.ankiweb.net), which is a popular implementation of a technique called **spaced repetition**. Plenty has been written about spaced repetition, so this page is intended as a quick tutorial rather than a detailed explanation. The point is that with a tool like Anki, **committing something to long-term memory becomes a choice**.
+Memory practice is a regular part of my life. I used to struggle with learning and studying, because it felt hopeless: why learn all this stuff if I'm just going to forget it again?
+
+Every day, I review flashcards in an app called [Anki](https://apps.ankiweb.net), which is a popular implementation of a technique called **spaced repetition**. Plenty has been written about spaced repetition, so this page is intended as a quick tutorial rather than a detailed explanation. The point is that with a tool like Anki, **committing something to long-term memory becomes a choice**.
 
 In spaced repetition, you don't look through your whole deck of flashcards when you study: instead, each of your cards has its own due date, and **you only review the cards that are due today**. Every time you get a card right, the time before its next due date gets longer, so you don't waste your time reviewing facts you already know well.
 
-This makes it possible to have a very large library of flashcards without spending an overwhelming amount of time reviewing them. As of 2024, I have a personal library of ~4600 flashcards, but each day I only review ~50–150 cards, which takes ~5–15 minutes. If you add cards less aggressively, you can keep your daily review sessions even shorter.
+This makes it possible to have a very large library of flashcards without spending an overwhelming amount of time reviewing them. As of 2027, I have a personal library of ~6500 flashcards, but each day I only review ~50–150 cards, which takes ~5–15 minutes. If you have fewer cards, you can keep your daily review sessions to just a couple of minutes.
 
 Here are some examples of things I use Anki to remember:
 
@@ -19,23 +21,23 @@ Here are some examples of things I use Anki to remember:
     - What's the difference between serum and plasma?
 - Personal facts, harder to look up:
     - Who was the person who first taught me how to do proteomics?
-    - What's the name of that great tiny variety of mandarins that are hard to find?
+    - What's the name of that great tiny variety of mandarins with a really short season?
 - Concepts I've had to work to understand:
     - Why don't your T cells kill the other cells in your body?
     - What's the difference between git merge and git rebase?
 
-It took a while to get used to writing flashcards for more complicated concepts, but it has helped me feel more confident putting in effort to learn new things. I have less fear that I'll just forget them again.
+It took a while to get used to writing flashcards for more complicated concepts, but it got a lot easier, and now I feel more confident putting in effort to learn new ideas.
 
-Here are some sources for more information about spaced repetition:
-- [The Wikipedia page](https://en.wikipedia.org/wiki/Spaced_repetition)
+For more information, see also:
+- [The Wikipedia page   ](https://en.wikipedia.org/wiki/Spaced_repetition)
 - [Gwern's deep dive](https://gwern.net/spaced-repetition)
 - [Michael Nielsen's "Augmenting Long-term Memory"](http://augmentingcognition.com/ltm), which put me onto spaced repetition in the first place
-- Some alternative spaced repetition apps besides Anki: [Supermemo](https://supermemo.com) and [Mnemosyne](https://mnemosyne-proj.org).
+- Some alternative spaced repetition apps besides Anki: [Supermemo](https://supermemo.com) and [Mnemosyne](https://github.com/mnemosyne-proj/mnemosyne/).
 
 ### How to use Anki
 1. Make yourself an account on the [Anki website](https://apps.ankiweb.net) and download the desktop Anki app for your computer.
-2. If you want, get the Anki app for your [Android](https://play.google.com/store/apps/details?id=com.ichi2.anki) or [Apple](https://apps.apple.com/us/app/ankimobile-flashcards/id373493387) phone. There are other apps available with “Anki” in their names, but as far as I know these are the only real ones that sync with your Anki account. The Android app is free, but the Apple app costs money, so no pressure to install until you decide you want to make this a habit.
-3. Start making flashcards for things you want to remember! More on this [below](#making-cards).
+2. If you want, get the Anki app for your [Android](https://play.google.com/store/apps/details?id=com.ichi2.anki) or [Apple](https://apps.apple.com/us/app/ankimobile-flashcards/id373493387) phone. There are other apps available with “Anki” in their names, but as far as I know they're knockoffs or scams, and these are the only real ones that sync with your Anki account. The Android app is free, but the Apple app is paid.
+3. Start making flashcards  for things you want to remember! More on this [below](#making-cards).
 4. Review your flashcards. I recommend doing this every day. If you keep up with your reviews, the number of reviews due per day stays very manageable, but it’s possible to get into an unpleasant cycle of getting behind and then having a frustrating time catching up.
 
 #### Reviewing flashcards
